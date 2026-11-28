@@ -1,0 +1,17 @@
+name: Send reminders
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may be a few minutes late)
+  workflow_dispatch: {}        # "Run workflow" button for testing
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python notify.py
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
